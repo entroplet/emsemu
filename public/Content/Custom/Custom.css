@@ -1,0 +1,292 @@
+
+
+h4 a, h4 a:link {
+color: #ffffff;
+}
+
+/*label {
+    font-size: 1.1em;
+}*/
+
+.lbl-secondary {
+    color: #F0F0F0;
+}
+
+caption {
+    font-size: 1.25em;
+    color: White;
+}
+
+.primary-color {
+    background-color: #a20000;
+    color: white;
+}
+
+.secondary-color {
+    background-color: #a20000;
+    color: white;
+}
+
+.tertiary-color {
+    background-color: #a20000;
+    color: white;
+}
+
+.fixedDetailView {
+    width: 25em;
+    table-layout: fixed;
+}
+
+    .fixedDetailView td {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+/* grids and detailviews */
+.DetailsView-detail-row {
+    border: 4px solid white;
+}
+
+.grid-link {
+    cursor: pointer;
+    color: #269de2;
+}
+/*end grids*/
+
+/* popup content */
+.cancel-label {
+    padding-right: 20px;
+}
+.cancel-left {
+    float: left;
+}
+.cancel-right {
+    float: right;
+}
+.cancel-reason {
+    margin-top: 10px;
+}
+.cancel-notes {
+    margin: 20px 0 110px 0;
+}
+/* end popup content */
+
+.opacity-1 {
+    -ms-opacity: 1;
+    opacity: 1;
+}
+
+.opacity-5 {
+    -ms-opacity: .5;
+    opacity: .5;
+}
+
+.requiredAsterisk {
+    color: #E12626;
+}
+
+.ApplicationTitle {
+    color: #225d92;
+}
+
+.callbackStatus {
+    border: black thin solid;
+    background-color: #fff8dc;
+}
+
+/* menu */
+#MenuContainer a {
+    color: #4D4D4F;
+    font-weight: 700;
+}
+
+.menuBack {
+    background-image: url(../Images/NavBar-bakgrd.gif);
+    background-repeat: no-repeat;
+}
+
+.staticMenuOver, .dropMenuOver {
+    background-color: #B2B2B3;
+}
+
+/* BEN 05/03/2012 
+.dropMenuOver a, .dropMenuOver a:hover{
+	height: inherit;
+	padding: 5px;
+}
+.dropMenuItemBase{
+	height: 25px;
+	padding: 5px;
+}
+*/
+.dropMenuItemBase {
+    line-height: 25px;
+}
+/*this should match the color of you menuBackImage*/
+div.ctl00_mainmenu_0, .dropMenu {
+    background-color: #DEDFE0!important;
+}
+
+.blueButton {
+    color: White;
+}
+
+.yellowButton {
+    color: black;
+}
+
+.tipHeader {
+    font-weight: bold;
+}
+
+.serviceOrder .ui-widget-header {
+    background: #3f434a;
+    color: white;
+}
+
+.white-widget-content {
+     padding: 0 20px 0 20px;
+}
+
+.white-widget-header {
+    padding: 0 20px 0 20px;
+}
+
+.ui-widget-header a {
+    color: White;
+}
+
+td.ui-widget-content {
+    border: 1px solid white;
+}
+
+th {
+    text-transform: uppercase;
+    background-color: White;
+    color: #717173;
+    font-weight: bold;
+    padding-left: .5em;
+    padding-top: .5em;
+    padding-bottom: .5em;
+    vertical-align: top;
+}
+
+.serves {
+    font-size: .9em;
+}
+
+div.ui-timePicker li.tpSelected {
+    background-color: #316AC5;
+    background: none repeat scroll 0 0 #316AC5;
+    color: #FFFFFF;
+}
+
+#tipDiv, #helpDialog {
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    border-bottom: 1px solid black;
+}
+
+a.tandc {
+    font-size: .6em;
+}
+
+.ui-datepicker td.hol a {
+    border: 1px solid #DEACA5;
+}
+
+.selectedRoomCR {
+    background-color: #CEF6CE;
+}
+
+/*.loginDiv {
+    max-width: 20em;
+    margin: 0 auto;
+    position:relative;
+    top: 50%;
+    transform: translateY(-50%);
+}*/
+
+/* text list / table */
+.text-table
+{
+    font-size: 1.1em;
+}
+
+.text-table > div
+{
+    padding: 5px 0;
+    border-bottom: solid 1px #f0f0f0;
+}
+
+.navbar .navbar-brand
+{
+padding-top:15px;
+}
+
+/***** Help Text  *****/
+.help-text-icon {
+    color:#269de2;
+    transition-property: color;
+    transition-duration: .3s;
+}
+
+.help-text-icon:hover{
+    color:#0c6fae;
+}
+
+/***** Background Color *****/
+.navbar {
+  background-color: #a00000;
+  border: none;
+  height: 63px; }
+  
+  #user-menu > a {
+    background-color: #a00000; }
+    #user-menu > a:focus {
+      background-color: #a00000; }
+    #user-menu > a:active {
+      background-color: #a00000; }
+
+.nav .dropdown-menu {
+  background-color: #a00000;
+}
+
+#user-menu-section .dropdown-toggle {
+  background-color: #a00000 !important;
+}
+
+#user-menu-section #user-menu #user-menu-dropdown {
+        background-color: #a00000;
+}
+
+/* 220.2 Additions */
+#user-menu-section #helpicon,
+#user-menu-section #usernameid {
+    background-color: unset !important;
+}
+
+.navbar h1,
+#user-menu:not(.toggle-border)>a #user-name:not(:hover),
+#helpid:not(.toggle-border),
+.nav .dropdown-menu li a:not([data-action="close"]):not([data-action="today"]),
+.navbar-toggle-override i {
+    color: white !important;
+}
+
+#user-menu:not(.toggle-border):hover {
+    border: #000 solid 2px;
+    border-radius: 4px;
+    background-color: #fff;
+}
+
+.nav .dropdown-menu li a:not([data-action="close"]):not([data-action="today"]):hover,
+.toggle-border,
+#user-menu:not(.toggle-border):hover > a #user-name {
+    color: black !important;
+}
+
+.ems-footer-logo {
+    filter: invert(1);
+}

@@ -1,0 +1,779 @@
+{
+  "setupTypes": [
+    "(No Preference)",
+    "Conference Style"
+  ],
+  "eventTypes": [
+    "",
+    "Concert/Recital",
+    "Conference & Symposia",
+    "Exhibition",
+    "Film",
+    "Lecture",
+    "Meeting",
+    "Performance",
+    "Reception/Community Gathering",
+    "Rehearsal",
+    "Seminar",
+    "Student Activity",
+    "TA/Study Session",
+    "Workshop/Information Session"
+  ],
+  "groups": [
+    {
+      "id": 101,
+      "name": "Audio Visual Services",
+      "contacts": [
+        {
+          "id": 0,
+          "name": "(temporary contact)",
+          "phone": "",
+          "altPhone": "",
+          "email": ""
+        },
+        {
+          "id": 201,
+          "name": "Dillman, Mark",
+          "phone": "610-896-1001",
+          "altPhone": "",
+          "email": "mdillman@haverford.edu"
+        },
+        {
+          "id": 202,
+          "name": "Suchanic, Benjamin",
+          "phone": "610-896-1002",
+          "altPhone": "",
+          "email": "bsuchanic@haverford.edu"
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "name": "Dining Services",
+      "contacts": [
+        {
+          "id": 0,
+          "name": "(temporary contact)",
+          "phone": "",
+          "altPhone": "",
+          "email": ""
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "name": "Facilities Management",
+      "contacts": [
+        {
+          "id": 0,
+          "name": "(temporary contact)",
+          "phone": "",
+          "altPhone": "",
+          "email": ""
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "name": "Student Activities / Campus Center",
+      "contacts": [
+        {
+          "id": 0,
+          "name": "(temporary contact)",
+          "phone": "",
+          "altPhone": "",
+          "email": ""
+        }
+      ]
+    }
+  ],
+  "additionalInfoUdfs": {
+    "externalGuests": [
+      "Choose one",
+      "No",
+      "Yes"
+    ],
+    "accommodations": [
+      "Choose one",
+      "Yes",
+      "No"
+    ],
+    "doorUnlock": [
+      "Choose one",
+      "No change need.",
+      "Unlock building and room.",
+      "Unlock building; Lock room.",
+      "Lock building; Unlock room.",
+      "Lock building and room."
+    ],
+    "thisEventWillHave": [
+      "guests from outside the Tri-Co in attendance",
+      "alcohol being served",
+      "expected attendance above 50 people",
+      "a recording and/or live streaming of it",
+      "Campus Safety presence requested",
+      "an outside speaker (In-person or virtual)",
+      "none of the above"
+    ],
+    "publicitySetting": [
+      "Choose one",
+      "General Public (for open, high-profile events)",
+      "Internal (displayed only on Engage activity board)",
+      "Private (not displayed on the calendar)"
+    ],
+    "majorEvent": [
+      "Choose one",
+      "Yes",
+      "No"
+    ]
+  },
+  "allocationOptions": [
+    "100%",
+    "75%",
+    "50%",
+    "33.3%",
+    "25%"
+  ],
+  "categories": [
+    {
+      "id": "av",
+      "title": "Audio Visual Services",
+      "hasHelpIcon": false,
+      "hasHeaderBar": true,
+      "serviceTypes": [
+        "(Select Service Type)",
+        "Equipment Drop Off",
+        "Full Support",
+        "Help Needed for Start of Event"
+      ],
+      "hasEstimatedCount": false,
+      "customFields": [
+        {
+          "id": "av_tech_needs",
+          "type": "text",
+          "label": "In detail, please describe your technology needs.",
+          "required": true
+        },
+        {
+          "id": "av_point_person",
+          "type": "text",
+          "label": "Who will be the on-site point person at the event?",
+          "required": true
+        },
+        {
+          "id": "av_terms",
+          "type": "checkbox",
+          "label": "I have read and agree to the Terms and Conditions",
+          "linkText": "Terms and Conditions",
+          "required": true
+        }
+      ],
+      "subcategories": [
+        {
+          "id": "av_services",
+          "title": "AV Services",
+          "items": [
+            {
+              "id": "av_ada",
+              "name": "Audio-Visual ADA Assistance",
+              "notice": "Please request ADA Assistance at least 10 business days before your event. The AV department has assistive listening devices that can be signed out at the AV office. Live captioning and ASL interpreters must be arranged through an outside vendor by the event organizer."
+            },
+            {
+              "id": "av_installed",
+              "name": "Help with Installed AV Systems",
+              "notice": ""
+            },
+            {
+              "id": "av_recording",
+              "name": "Recording Assistance (Panopto/Zoom)",
+              "notice": ""
+            },
+            {
+              "id": "av_hybrid",
+              "name": "Hybrid Meeting Assistance (Zoom)",
+              "notice": ""
+            },
+            {
+              "id": "av_additional",
+              "name": "Additional AV Services (Unequipped Rooms/Outdoor)",
+              "notice": ""
+            }
+          ]
+        },
+        {
+          "id": "av_inventory",
+          "title": "AV Inventory",
+          "items": [
+            {
+              "id": "av_mic",
+              "name": "Handheld Microphone",
+              "notice": ""
+            },
+            {
+              "id": "av_proj",
+              "name": "Portable Projector with Portable Screen",
+              "notice": ""
+            },
+            {
+              "id": "av_speaker",
+              "name": "Speaker",
+              "notice": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "catering",
+      "title": "Catering Menu",
+      "hasHelpIcon": true,
+      "helpText": "Catering orders must be submitted at least 5 business days prior to your event.",
+      "hasHeaderBar": true,
+      "serviceTypes": [
+        "(Select Service Type)",
+        "Buffet",
+        "DC Dine In",
+        "Delivery Only",
+        "Dining Services Room Setup Only",
+        "Pick Up",
+        "Receptions",
+        "Sit Down Meal"
+      ],
+      "hasEstimatedCount": true,
+      "defaultEstimatedCount": 8,
+      "customFields": [
+        {
+          "id": "cat_dietary_flag",
+          "type": "select",
+          "label": "Does your catering order include any dietary and/or allergy restrictions?",
+          "required": true,
+          "options": [
+            "Choose one",
+            "Yes, my order includes allergy restrictions",
+            "No, my order does not include any restrictions"
+          ],
+          "childField": {
+            "id": "cat_dietary_details",
+            "triggerValue": "Yes, my order includes allergy restrictions",
+            "label": "Dietary and/or allergy restrictions:",
+            "required": true
+          }
+        }
+      ],
+      "subcategories": [
+        {
+          "id": "cat_grazing",
+          "title": "Grazing Stations",
+          "items": [
+            {
+              "id": "cat_grazing_1",
+              "name": "The Classics",
+              "notice": ""
+            },
+            {
+              "id": "cat_grazing_2",
+              "name": "The Signatures",
+              "notice": ""
+            }
+          ]
+        },
+        {
+          "id": "cat_dc_dine_in",
+          "title": "DC Dine In",
+          "items": [
+            {
+              "id": "cat_dcdi_1",
+              "name": "Breakfast",
+              "notice": ""
+            },
+            {
+              "id": "cat_dcdi_2",
+              "name": "Dinner",
+              "notice": ""
+            },
+            {
+              "id": "cat_dcdi_3",
+              "name": "Lunch/Brunch",
+              "notice": ""
+            }
+          ]
+        },
+        {
+          "id": "cat_breakfast",
+          "title": "Breakfast Offerings",
+          "items": [
+            {
+              "id": "cat_bf_1",
+              "name": "Bottled Orange Juice",
+              "notice": ""
+            },
+            {
+              "id": "cat_bf_2",
+              "name": "Continental IV: Bagels, Pastries, Fruit",
+              "notice": ""
+            },
+            {
+              "id": "cat_bf_3",
+              "name": "Dozen Chocolate Croissants",
+              "notice": ""
+            },
+            {
+              "id": "cat_bf_4",
+              "name": "Grab & Go Coffee",
+              "notice": ""
+            },
+            {
+              "id": "cat_bf_5",
+              "name": "Individually Wrapped Breakfast Bar",
+              "notice": ""
+            },
+            {
+              "id": "cat_bf_6",
+              "name": "Muffins by the Dozen",
+              "notice": ""
+            },
+            {
+              "id": "cat_bf_7",
+              "name": "Dozen Bagels",
+              "notice": ""
+            }
+          ]
+        },
+        {
+          "id": "cat_alacarte",
+          "title": "A La Carte Sandwich Options",
+          "items": [
+            {
+              "id": "cat_alc_1",
+              "name": "LG. Mixed Greens w/ Avocado, Quinoa & Lemon Vin.",
+              "notice": ""
+            },
+            {
+              "id": "cat_alc_2",
+              "name": "MED Mixed Greens w/ Avocado, Quinoa & Lemon Vin.",
+              "notice": ""
+            },
+            {
+              "id": "cat_alc_3",
+              "name": "SM. Garden Salad w/ Balsamic Dressing - Vegan/GF",
+              "notice": ""
+            },
+            {
+              "id": "cat_alc_4",
+              "name": "MED. Garden Salad w/ Balsamic Dressing - Vegan/GF",
+              "notice": ""
+            },
+            {
+              "id": "cat_alc_5",
+              "name": "LRG. Garden Salad w/ Balsamic Dressing - Vegan/GF",
+              "notice": ""
+            },
+            {
+              "id": "cat_alc_6",
+              "name": "SM. Spinach Salad w/ Balsamic Dressing",
+              "notice": ""
+            },
+            {
+              "id": "cat_alc_7",
+              "name": "SM. Sandwich Platter",
+              "notice": ""
+            },
+            {
+              "id": "cat_alc_8",
+              "name": "MED. Sandwich Platter",
+              "notice": ""
+            },
+            {
+              "id": "cat_alc_9",
+              "name": "LRG. Sandwich Platter",
+              "notice": ""
+            },
+            {
+              "id": "cat_alc_10",
+              "name": "SM. House Fried Chips",
+              "notice": ""
+            },
+            {
+              "id": "cat_alc_11",
+              "name": "MED. House Fried Chips",
+              "notice": ""
+            }
+          ]
+        },
+        {
+          "id": "cat_beverages",
+          "title": "Beverages Bar Packages",
+          "items": [
+            {
+              "id": "cat_bev_1",
+              "name": "Assorted Canned Soda",
+              "notice": ""
+            },
+            {
+              "id": "cat_bev_2",
+              "name": "Assorted Canned Soda and Water",
+              "notice": ""
+            },
+            {
+              "id": "cat_bev_3",
+              "name": "Bottled Iced Tea",
+              "notice": ""
+            },
+            {
+              "id": "cat_bev_4",
+              "name": "Bottled Lemonade",
+              "notice": ""
+            },
+            {
+              "id": "cat_bev_5",
+              "name": "Bottled Water, 16.9 oz",
+              "notice": ""
+            }
+          ]
+        },
+        {
+          "id": "cat_refreshments",
+          "title": "Refreshments",
+          "items": [
+            {
+              "id": "cat_ref_1",
+              "name": "Coffee & Fresh Fruit",
+              "notice": ""
+            },
+            {
+              "id": "cat_ref_2",
+              "name": "Coffee & Tea",
+              "notice": ""
+            },
+            {
+              "id": "cat_ref_3",
+              "name": "Coffee & Treats",
+              "notice": ""
+            },
+            {
+              "id": "cat_ref_4",
+              "name": "Snack Assortment",
+              "notice": ""
+            },
+            {
+              "id": "cat_ref_5",
+              "name": "Hand Fruit",
+              "notice": ""
+            }
+          ]
+        },
+        {
+          "id": "cat_lunch",
+          "title": "Lunch Selections",
+          "items": [
+            {
+              "id": "cat_lun_1",
+              "name": "Deluxe Boxed Meal",
+              "notice": ""
+            },
+            {
+              "id": "cat_lun_2",
+              "name": "Select Your Own Sandwich Buffet",
+              "notice": ""
+            },
+            {
+              "id": "cat_lun_3",
+              "name": "Small Group Sandwich Buffet",
+              "notice": ""
+            }
+          ]
+        },
+        {
+          "id": "cat_pizza",
+          "title": "Pizza Options",
+          "items": [
+            {
+              "id": "cat_piz_1",
+              "name": "Cauliflower Crust Pizza-Vegan",
+              "notice": ""
+            },
+            {
+              "id": "cat_piz_2",
+              "name": "Cheese Pizza-Vegetarian",
+              "notice": ""
+            },
+            {
+              "id": "cat_piz_3",
+              "name": "Pepperoni Pizza",
+              "notice": ""
+            },
+            {
+              "id": "cat_piz_4",
+              "name": "Pizza Buffet",
+              "notice": ""
+            },
+            {
+              "id": "cat_piz_5",
+              "name": "Vegetable Pizza-Vegetarian",
+              "notice": ""
+            }
+          ]
+        },
+        {
+          "id": "cat_dinner",
+          "title": "Dinner Selections",
+          "items": [
+            {
+              "id": "cat_din_1",
+              "name": "Select Your Own Dinner Buffet",
+              "notice": ""
+            },
+            {
+              "id": "cat_din_2",
+              "name": "Sm. Group Dinner Buffet",
+              "notice": ""
+            }
+          ]
+        },
+        {
+          "id": "cat_stationary",
+          "title": "Stationary Displays",
+          "items": [
+            {
+              "id": "cat_sta_1",
+              "name": "Falafel",
+              "notice": ""
+            },
+            {
+              "id": "cat_sta_2",
+              "name": "Hummus w/ Pita Chips & Veggies",
+              "notice": ""
+            },
+            {
+              "id": "cat_sta_3",
+              "name": "Bowl of Dip w/ House Fried Chips",
+              "notice": ""
+            },
+            {
+              "id": "cat_sta_4",
+              "name": "Domestic Cheese Tray",
+              "notice": ""
+            },
+            {
+              "id": "cat_sta_5",
+              "name": "Gourmet Cheese Board",
+              "notice": ""
+            },
+            {
+              "id": "cat_sta_6",
+              "name": "Veggie Crudite w/ Dip",
+              "notice": ""
+            },
+            {
+              "id": "cat_sta_7",
+              "name": "Charcuterie Board",
+              "notice": ""
+            },
+            {
+              "id": "cat_sta_8",
+              "name": "Gluten Friendly Flatbread",
+              "notice": ""
+            },
+            {
+              "id": "cat_sta_9",
+              "name": "Mediterranean Mezze Platter",
+              "notice": ""
+            },
+            {
+              "id": "cat_sta_10",
+              "name": "Franks in a Blanket (Beef)",
+              "notice": ""
+            },
+            {
+              "id": "cat_sta_11",
+              "name": "Mini Veggie Spring Rolls- Vege.",
+              "notice": ""
+            }
+          ]
+        },
+        {
+          "id": "cat_desserts",
+          "title": "Desserts from the DC",
+          "items": [
+            {
+              "id": "cat_des_1",
+              "name": "Assorted Cookies",
+              "notice": ""
+            },
+            {
+              "id": "cat_des_2",
+              "name": "Assorted House Baked Cookie Tray-Vege",
+              "notice": ""
+            },
+            {
+              "id": "cat_des_3",
+              "name": "Chocolate Bonbons",
+              "notice": ""
+            },
+            {
+              "id": "cat_des_4",
+              "name": "Cookie Butter Beignets",
+              "notice": ""
+            },
+            {
+              "id": "cat_des_5",
+              "name": "Cupcakes-Vege.",
+              "notice": ""
+            },
+            {
+              "id": "cat_des_6",
+              "name": "Dessert Bars-Vege.",
+              "notice": ""
+            },
+            {
+              "id": "cat_des_7",
+              "name": "Fruit Bowl-Vegan/Gluten Friendly",
+              "notice": ""
+            },
+            {
+              "id": "cat_des_8",
+              "name": "Individually Wrapped Jumbo Dessert",
+              "notice": ""
+            },
+            {
+              "id": "cat_des_9",
+              "name": "Vegan Chocolate Chip Cookies",
+              "notice": ""
+            },
+            {
+              "id": "cat_des_10",
+              "name": "Allergen Friendly Mini Cookies",
+              "notice": ""
+            },
+            {
+              "id": "cat_des_11",
+              "name": "Dozen Donuts",
+              "notice": ""
+            },
+            {
+              "id": "cat_des_12",
+              "name": "Gluten-Free Jumbo Dessert",
+              "notice": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dc_setup",
+      "title": "Dining Services Room Setup",
+      "hasHelpIcon": false,
+      "hasHeaderBar": false,
+      "serviceTypes": [],
+      "hasEstimatedCount": false,
+      "customFields": [],
+      "subcategories": [
+        {
+          "id": "dc_room_setup_sub",
+          "title": "DC Room Setup",
+          "items": [
+            {
+              "id": "dc_setup_chair",
+              "name": "Dining Services Chair Setup",
+              "notice": ""
+            },
+            {
+              "id": "dc_setup_table",
+              "name": "Dining Services Table Setup",
+              "notice": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "housekeeping",
+      "title": "Housekeeping Inventory",
+      "hasHelpIcon": true,
+      "helpText": "Housekeeping equipment requests are subject to campus inventory availability.",
+      "hasHeaderBar": false,
+      "serviceTypes": [],
+      "hasEstimatedCount": false,
+      "customFields": [],
+      "subcategories": [
+        {
+          "id": "hk_easels",
+          "title": "Easels/Flip Charts",
+          "items": [
+            {
+              "id": "hk_easel",
+              "name": "Easel",
+              "notice": ""
+            }
+          ]
+        },
+        {
+          "id": "hk_other",
+          "title": "Other Services",
+          "items": [
+            {
+              "id": "hk_coat_rack",
+              "name": "Coat Rack",
+              "notice": ""
+            },
+            {
+              "id": "hk_stanchions",
+              "name": "Stanchions",
+              "notice": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrical",
+      "title": "Electrical Inventory",
+      "hasHelpIcon": true,
+      "helpText": "Electrical extension cords are provided by Facilities Management.",
+      "hasHeaderBar": false,
+      "serviceTypes": [],
+      "hasEstimatedCount": false,
+      "customFields": [],
+      "subcategories": [
+        {
+          "id": "elec_cords",
+          "title": "Extension Cords",
+          "items": [
+            {
+              "id": "elec_25ft",
+              "name": "25ft Extension Cord",
+              "notice": ""
+            },
+            {
+              "id": "elec_50ft",
+              "name": "50ft Extension Cord",
+              "notice": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campus_safety",
+      "title": "Campus Safety Officer Request",
+      "hasHelpIcon": false,
+      "hasHeaderBar": false,
+      "serviceTypes": [],
+      "hasEstimatedCount": false,
+      "customFields": [],
+      "subcategories": [
+        {
+          "id": "cs_officer_sub",
+          "title": "Request Officer for event",
+          "items": [
+            {
+              "id": "cs_officer_item",
+              "name": "Request Officer for event",
+              "notice": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

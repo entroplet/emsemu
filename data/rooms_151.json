@@ -1,0 +1,2017 @@
+[
+  {
+    "order": 1,
+    "id": 368,
+    "code": "1CC",
+    "description": "1 College Circle",
+    "building": "1 College Circle",
+    "buildingCode": "1CC",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 2,
+    "id": 829,
+    "code": "5CC 100",
+    "description": "5CC 100 Community Gathering Space",
+    "building": "5 College Circle - Latinx Center",
+    "buildingCode": "5CC",
+    "capacity": 20,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 3,
+    "id": 49,
+    "code": "CHS 101",
+    "description": "CHS 101",
+    "building": "Chase Hall",
+    "buildingCode": "CHS",
+    "capacity": 35,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 4,
+    "id": 50,
+    "code": "CHS 104",
+    "description": "CHS 104 Chase Auditorium",
+    "building": "Chase Hall",
+    "buildingCode": "CHS",
+    "capacity": 75,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 5,
+    "id": 56,
+    "code": "DC 001",
+    "description": "DC 001 Main Lounge",
+    "building": "Dining Center",
+    "buildingCode": "DC",
+    "capacity": 30,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 6,
+    "id": 149,
+    "code": "DC 003",
+    "description": "DC 003 Black Box Theater",
+    "building": "Dining Center",
+    "buildingCode": "DC",
+    "capacity": 62,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 7,
+    "id": 195,
+    "code": "DC 030",
+    "description": "DC 030 Meeting Room",
+    "building": "Dining Center",
+    "buildingCode": "DC",
+    "capacity": 12,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 8,
+    "id": 390,
+    "code": "DC 032",
+    "description": "DC 032 East Lounge",
+    "building": "Dining Center",
+    "buildingCode": "DC",
+    "capacity": 32,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 9,
+    "id": 58,
+    "code": "DC 104",
+    "description": "DC 104 West Wing",
+    "building": "Dining Center",
+    "buildingCode": "DC",
+    "capacity": 180,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "19:30",
+        "end": "22:30",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 10,
+    "id": 52,
+    "code": "DC 106",
+    "description": "DC 106 Smith Room",
+    "building": "Dining Center",
+    "buildingCode": "DC",
+    "capacity": 10,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 11,
+    "id": 61,
+    "code": "DC 109",
+    "description": "DC 109 Pendle Hill Small Conference Room",
+    "building": "Dining Center",
+    "buildingCode": "DC",
+    "capacity": 10,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 12,
+    "id": 60,
+    "code": "DC 110",
+    "description": "DC 110 Pendle Hill Room",
+    "building": "Dining Center",
+    "buildingCode": "DC",
+    "capacity": 14,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "09:00",
+        "end": "10:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 13,
+    "id": 53,
+    "code": "DC 112",
+    "description": "DC 112 Faculty Dining Room",
+    "building": "Dining Center",
+    "buildingCode": "DC",
+    "capacity": 25,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "07:00",
+        "end": "17:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 14,
+    "id": 54,
+    "code": "DC 118",
+    "description": "DC 118 Bryn Mawr Room",
+    "building": "Dining Center",
+    "buildingCode": "DC",
+    "capacity": 65,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 15,
+    "id": 55,
+    "code": "DC 119",
+    "description": "DC 119 Swarthmore Room",
+    "building": "Dining Center",
+    "buildingCode": "DC",
+    "capacity": 30,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 16,
+    "id": 57,
+    "code": "DC 121",
+    "description": "DC 121 East Wing",
+    "building": "Dining Center",
+    "buildingCode": "DC",
+    "capacity": 230,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 17,
+    "id": 59,
+    "code": "DC Foyer East",
+    "description": "DC Foyer East",
+    "building": "Dining Center",
+    "buildingCode": "DC",
+    "capacity": 3,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 18,
+    "id": 854,
+    "code": "DC Foyer West",
+    "description": "DC Foyer West",
+    "building": "Dining Center",
+    "buildingCode": "DC",
+    "capacity": 3,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 19,
+    "id": 229,
+    "code": "FAC Conf",
+    "description": "Facilities Conference Room",
+    "building": "Facilities Management",
+    "buildingCode": "Facilities",
+    "capacity": 25,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 20,
+    "id": 297,
+    "code": "FAC Greenhouse",
+    "description": "Facilities Greenhouse",
+    "building": "Facilities Management",
+    "buildingCode": "Facilities",
+    "capacity": 25,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 21,
+    "id": 668,
+    "code": "FAC Resource",
+    "description": "Facilities Resource Room",
+    "building": "Facilities Management",
+    "buildingCode": "Facilities",
+    "capacity": 25,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 22,
+    "id": 280,
+    "code": "Founders 034",
+    "description": "Founders 034 IA Conference Room",
+    "building": "Founders Hall",
+    "buildingCode": "Founders",
+    "capacity": 14,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 23,
+    "id": 62,
+    "code": "Founders 220",
+    "description": "Founders 220 Common Room",
+    "building": "Founders Hall",
+    "buildingCode": "Founders",
+    "capacity": 36,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 24,
+    "id": 358,
+    "code": "Founders Courtyard",
+    "description": "Founders Courtyard",
+    "building": "Founders Hall",
+    "buildingCode": "Founders",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 25,
+    "id": 141,
+    "code": "Founders Foyer",
+    "description": "Founders Foyer",
+    "building": "Founders Hall",
+    "buildingCode": "Founders",
+    "capacity": 100,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 26,
+    "id": 140,
+    "code": "Founders Great Hall",
+    "description": "Founders Great Hall",
+    "building": "Founders Hall",
+    "buildingCode": "Founders",
+    "capacity": 300,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "03:00",
+        "end": "23:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 27,
+    "id": 216,
+    "code": "Founders Porch",
+    "description": "Founders Porch",
+    "building": "Founders Hall",
+    "buildingCode": "Founders",
+    "capacity": 100,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "09:00",
+        "end": "09:45",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 28,
+    "id": 63,
+    "code": "GST 101",
+    "description": "GST 101",
+    "building": "Gest",
+    "buildingCode": "GST",
+    "capacity": 40,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 29,
+    "id": 64,
+    "code": "GST 102",
+    "description": "GST 102",
+    "building": "Gest",
+    "buildingCode": "GST",
+    "capacity": 15,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "16:00",
+        "end": "17:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 30,
+    "id": 65,
+    "code": "GST 103",
+    "description": "GST 103",
+    "building": "Gest",
+    "buildingCode": "GST",
+    "capacity": 15,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "20:00",
+        "end": "21:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 31,
+    "id": 227,
+    "code": "GST Lounge",
+    "description": "GST 2nd Floor Lounge",
+    "building": "Gest",
+    "buildingCode": "GST",
+    "capacity": 10,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 32,
+    "id": 377,
+    "code": "GH",
+    "description": "GH Greenhouse",
+    "building": "Greenhouse",
+    "buildingCode": "GH",
+    "capacity": 20,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 33,
+    "id": 70,
+    "code": "HLL 006",
+    "description": "HLL 006",
+    "building": "Hall Building",
+    "buildingCode": "HLL",
+    "capacity": 25,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "20:00",
+        "end": "21:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 34,
+    "id": 71,
+    "code": "HLL 007",
+    "description": "HLL 007",
+    "building": "Hall Building",
+    "buildingCode": "HLL",
+    "capacity": 37,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "19:00",
+        "end": "21:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 35,
+    "id": 66,
+    "code": "HLL 106",
+    "description": "HLL 106",
+    "building": "Hall Building",
+    "buildingCode": "HLL",
+    "capacity": 26,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "18:00",
+        "end": "20:00",
+        "label": "Private"
+      },
+      {
+        "start": "20:15",
+        "end": "21:15",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 36,
+    "id": 67,
+    "code": "HLL 107",
+    "description": "HLL 107",
+    "building": "Hall Building",
+    "buildingCode": "HLL",
+    "capacity": 30,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "19:30",
+        "end": "21:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 37,
+    "id": 223,
+    "code": "HLL 111",
+    "description": "HLL 111",
+    "building": "Hall Building",
+    "buildingCode": "HLL",
+    "capacity": 10,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "20:00",
+        "end": "23:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 38,
+    "id": 68,
+    "code": "HLL 112",
+    "description": "HLL 112",
+    "building": "Hall Building",
+    "buildingCode": "HLL",
+    "capacity": 25,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "20:30",
+        "end": "23:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 39,
+    "id": 69,
+    "code": "HLL 201",
+    "description": "HLL 201",
+    "building": "Hall Building",
+    "buildingCode": "HLL",
+    "capacity": 25,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 40,
+    "id": 228,
+    "code": "IRA",
+    "description": "Ira Reid Event Space",
+    "building": "Ira D. Reid House",
+    "buildingCode": "IraReid",
+    "capacity": 50,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 41,
+    "id": 148,
+    "code": "James House",
+    "description": "James House",
+    "building": "James House",
+    "buildingCode": "James",
+    "capacity": 50,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 42,
+    "id": 373,
+    "code": "ARTS Atrium Gallery",
+    "description": "ARTS Atrium Gallery",
+    "building": "Jane Lutnick Fine Arts Center",
+    "buildingCode": "ARTS",
+    "capacity": 100,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 43,
+    "id": 318,
+    "code": "ARTS Lobby",
+    "description": "ARTS Lobby",
+    "building": "Jane Lutnick Fine Arts Center",
+    "buildingCode": "ARTS",
+    "capacity": 100,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 44,
+    "id": 72,
+    "code": "KINSC E115",
+    "description": "KINSC E115",
+    "building": "KINSC East",
+    "buildingCode": "ESTW",
+    "capacity": 19,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "08:30",
+        "end": "09:45",
+        "label": "Private"
+      },
+      {
+        "start": "10:00",
+        "end": "11:30",
+        "label": "Private"
+      },
+      {
+        "start": "16:00",
+        "end": "17:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 45,
+    "id": 73,
+    "code": "KINSC E309",
+    "description": "KINSC E309 Classroom",
+    "building": "KINSC East",
+    "buildingCode": "ESTW",
+    "capacity": 25,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "18:00",
+        "end": "20:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 46,
+    "id": 222,
+    "code": "KINSC E310",
+    "description": "KINSC E310 Chemistry Lounge",
+    "building": "KINSC East",
+    "buildingCode": "ESTW",
+    "capacity": 10,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 47,
+    "id": 154,
+    "code": "KINSC H011",
+    "description": "KINSC H011 Math Question Center",
+    "building": "KINSC Hilles",
+    "buildingCode": "HLS",
+    "capacity": 30,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "15:30",
+        "end": "17:45",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 48,
+    "id": 155,
+    "code": "KINSC H012",
+    "description": "KINSC H012 Math Instruction Lab",
+    "building": "KINSC Hilles",
+    "buildingCode": "HLS",
+    "capacity": 28,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 49,
+    "id": 183,
+    "code": "KINSC H107",
+    "description": "KINSC H107 Physics Lounge",
+    "building": "KINSC Hilles",
+    "buildingCode": "HLS",
+    "capacity": 10,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 50,
+    "id": 74,
+    "code": "KINSC H108",
+    "description": "KINSC H108 Classroom",
+    "building": "KINSC Hilles",
+    "buildingCode": "HLS",
+    "capacity": 40,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "19:00",
+        "end": "22:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 51,
+    "id": 75,
+    "code": "KINSC H109",
+    "description": "KINSC H109",
+    "building": "KINSC Hilles",
+    "buildingCode": "HLS",
+    "capacity": 54,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "10:00",
+        "end": "15:30",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 52,
+    "id": 224,
+    "code": "KINSC H111",
+    "description": "KINSC H111 Lounge",
+    "building": "KINSC Hilles",
+    "buildingCode": "HLS",
+    "capacity": 5,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 53,
+    "id": 76,
+    "code": "KINSC H204",
+    "description": "KINSC H204 Classroom/Computer Lab",
+    "building": "KINSC Hilles",
+    "buildingCode": "HLS",
+    "capacity": 40,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 54,
+    "id": 78,
+    "code": "KINSC H208",
+    "description": "KINSC H208 Math Lounge",
+    "building": "KINSC Hilles",
+    "buildingCode": "HLS",
+    "capacity": 22,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 55,
+    "id": 294,
+    "code": "KINSC H304C",
+    "description": "KINSC H304C Science Library",
+    "building": "KINSC Hilles",
+    "buildingCode": "HLS",
+    "capacity": 4,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 56,
+    "id": 295,
+    "code": "KINSC H304D",
+    "description": "KINSC H304D Science Library",
+    "building": "KINSC Hilles",
+    "buildingCode": "HLS",
+    "capacity": 4,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 57,
+    "id": 667,
+    "code": "KINSC H305B",
+    "description": "KINSC H305B Science Library",
+    "building": "KINSC Hilles",
+    "buildingCode": "HLS",
+    "capacity": 8,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "11:30",
+        "end": "12:30",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 58,
+    "id": 296,
+    "code": "KINSC H305C",
+    "description": "KINSC H305C Science Library",
+    "building": "KINSC Hilles",
+    "buildingCode": "HLS",
+    "capacity": 10,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "11:30",
+        "end": "13:00",
+        "label": "Private"
+      },
+      {
+        "start": "18:00",
+        "end": "20:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 59,
+    "id": 85,
+    "code": "KINSC L205",
+    "description": "KINSC L205 Seminar Room",
+    "building": "KINSC Link",
+    "buildingCode": "LNKL",
+    "capacity": 15,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "11:00",
+        "end": "12:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 60,
+    "id": 277,
+    "code": "KINSC RT",
+    "description": "KINSC Rotunda",
+    "building": "KINSC Sharpless",
+    "buildingCode": "SHA",
+    "capacity": 200,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 61,
+    "id": 83,
+    "code": "KINSC S101",
+    "description": "KINSC S101 Sharpless Auditorium",
+    "building": "KINSC Sharpless",
+    "buildingCode": "SHA",
+    "capacity": 126,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "06:00",
+        "end": "24:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 62,
+    "id": 381,
+    "code": "KINSC S113",
+    "description": "KINSC S113 Classroom",
+    "building": "KINSC Sharpless",
+    "buildingCode": "SHA",
+    "capacity": 32,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "18:00",
+        "end": "20:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 63,
+    "id": 383,
+    "code": "KINSC S203",
+    "description": "KINSC S203 Biology Lounge",
+    "building": "KINSC Sharpless",
+    "buildingCode": "SHA",
+    "capacity": 20,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 64,
+    "id": 84,
+    "code": "KINSC S226",
+    "description": "KINSC S226 Zubrow Commons",
+    "building": "KINSC Sharpless",
+    "buildingCode": "SHA",
+    "capacity": 200,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "19:00",
+        "end": "21:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 65,
+    "id": 388,
+    "code": "KINSC S416",
+    "description": "KINSC S416 Seminar & Conference Room",
+    "building": "KINSC Sharpless",
+    "buildingCode": "SHA",
+    "capacity": 16,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 66,
+    "id": 81,
+    "code": "KINSC S430",
+    "description": "KINSC S430 Classroom",
+    "building": "KINSC Sharpless",
+    "buildingCode": "SHA",
+    "capacity": 40,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 67,
+    "id": 479,
+    "code": "KINSC S510",
+    "description": "KINSC S510 Teaching Lab",
+    "building": "KINSC Sharpless",
+    "buildingCode": "SHA",
+    "capacity": 50,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 68,
+    "id": 146,
+    "code": "Lunt Basement",
+    "description": "Lunt Basement",
+    "building": "Lunt Hall",
+    "buildingCode": "Lunt",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "17:00",
+        "end": "19:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 69,
+    "id": 559,
+    "code": "LUT 002",
+    "description": "LUT 002 Video Viewing",
+    "building": "Lutnick Library",
+    "buildingCode": "LUT",
+    "capacity": 20,
+    "closedHours": [
+      {
+        "start": "00:00",
+        "end": "08:00"
+      }
+    ],
+    "privateBlocks": []
+  },
+  {
+    "order": 70,
+    "id": 569,
+    "code": "LUT 200",
+    "description": "LUT 200 Instruction and Events",
+    "building": "Lutnick Library",
+    "buildingCode": "LUT",
+    "capacity": 36,
+    "closedHours": [
+      {
+        "start": "00:00",
+        "end": "08:00"
+      }
+    ],
+    "privateBlocks": [
+      {
+        "start": "15:00",
+        "end": "16:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 71,
+    "id": 571,
+    "code": "LUT 202",
+    "description": "LUT 202 Large Group Study",
+    "building": "Lutnick Library",
+    "buildingCode": "LUT",
+    "capacity": 14,
+    "closedHours": [
+      {
+        "start": "00:00",
+        "end": "08:00"
+      }
+    ],
+    "privateBlocks": [
+      {
+        "start": "09:30",
+        "end": "10:30",
+        "label": "Private"
+      },
+      {
+        "start": "13:30",
+        "end": "14:30",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 72,
+    "id": 575,
+    "code": "LUT 211",
+    "description": "LUT 211 Seminar Room",
+    "building": "Lutnick Library",
+    "buildingCode": "LUT",
+    "capacity": 16,
+    "closedHours": [
+      {
+        "start": "00:00",
+        "end": "08:00"
+      }
+    ],
+    "privateBlocks": [
+      {
+        "start": "13:00",
+        "end": "15:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 73,
+    "id": 586,
+    "code": "LUT 230",
+    "description": "LUT 230 Seminar Room",
+    "building": "Lutnick Library",
+    "buildingCode": "LUT",
+    "capacity": 16,
+    "closedHours": [
+      {
+        "start": "00:00",
+        "end": "08:00"
+      }
+    ],
+    "privateBlocks": []
+  },
+  {
+    "order": 74,
+    "id": 568,
+    "code": "LUT Patio",
+    "description": "LUT Patio",
+    "building": "Lutnick Library",
+    "buildingCode": "LUT",
+    "capacity": 25,
+    "closedHours": [
+      {
+        "start": "00:00",
+        "end": "08:00"
+      }
+    ],
+    "privateBlocks": []
+  },
+  {
+    "order": 75,
+    "id": 221,
+    "code": "OBS 103",
+    "description": "OBS 103",
+    "building": "Observatory",
+    "buildingCode": "OBS",
+    "capacity": 24,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "20:00",
+        "end": "21:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 76,
+    "id": 35,
+    "code": "BarclayBeach",
+    "description": "Barclay Beach",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 77,
+    "id": 44,
+    "code": "DCGreen",
+    "description": "Dining Center Green",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 78,
+    "id": 379,
+    "code": "DCOval",
+    "description": "Dining Center Oval",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 79,
+    "id": 293,
+    "code": "Drinker Green",
+    "description": "Drinker Green",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 80,
+    "id": 853,
+    "code": "FacilitiesGreen",
+    "description": "Facilities Green",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 81,
+    "id": 419,
+    "code": "Fine Arts Patio",
+    "description": "Jane Lutnick Fine Arts Patio",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 82,
+    "id": 38,
+    "code": "FoundersGreen",
+    "description": "Founders Green",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 83,
+    "id": 247,
+    "code": "FoundersSideGreen",
+    "description": "Founders Side Green",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 84,
+    "id": 843,
+    "code": "Grove",
+    "description": "Class of '66 Grove",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 85,
+    "id": 41,
+    "code": "Gummere Green",
+    "description": "Gummere Green",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 86,
+    "id": 114,
+    "code": "HC Nature Trail",
+    "description": "Nature Trail",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 87,
+    "id": 37,
+    "code": "HCA Green",
+    "description": "HCA Green",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 88,
+    "id": 709,
+    "code": "James House Green",
+    "description": "James House Green",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 89,
+    "id": 40,
+    "code": "LeedsGreen",
+    "description": "Leeds Green",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 90,
+    "id": 43,
+    "code": "LloydGreen",
+    "description": "Lloyd Green",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 91,
+    "id": 39,
+    "code": "NorthDormGreen",
+    "description": "North Dorm Green",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 92,
+    "id": 842,
+    "code": "OBS Green",
+    "description": "Observatory Green",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 93,
+    "id": 292,
+    "code": "SharplessTriangle",
+    "description": "Sharpless Triangle",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 94,
+    "id": 42,
+    "code": "TrittonKimGreen",
+    "description": "Tritton/Kim Green",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 95,
+    "id": 838,
+    "code": "Union Patio",
+    "description": "Union Patio",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 96,
+    "id": 417,
+    "code": "VCAM South Lawn",
+    "description": "VCAM South Lawn",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 97,
+    "id": 418,
+    "code": "VCAM Veranda",
+    "description": "VCAM Veranda - Founders Entrance",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 98,
+    "id": 782,
+    "code": "WCC Patio",
+    "description": "WCC Patio",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 99,
+    "id": 684,
+    "code": "Woodside Outdoor",
+    "description": "Woodside Outdoor Classroom",
+    "building": "Outdoor Space",
+    "buildingCode": "Outdoor",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 100,
+    "id": 178,
+    "code": "Parker House",
+    "description": "Parker House",
+    "building": "Parker House",
+    "buildingCode": "PARK",
+    "capacity": 25,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 101,
+    "id": 47,
+    "code": "SouthLot",
+    "description": "South Parking Lot",
+    "building": "Parking Lots",
+    "buildingCode": "Parking",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 102,
+    "id": 822,
+    "code": "ROB 100",
+    "description": "ROB 100 Jaharis Recital Hall",
+    "building": "Roberts Hall",
+    "buildingCode": "ROB",
+    "capacity": 150,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "10:00",
+        "end": "12:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 103,
+    "id": 823,
+    "code": "ROB 101",
+    "description": "ROB 101 Lobby/Reading Room",
+    "building": "Roberts Hall",
+    "buildingCode": "ROB",
+    "capacity": 60,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 104,
+    "id": 824,
+    "code": "ROB 103",
+    "description": "ROB 103 Music Storage",
+    "building": "Roberts Hall",
+    "buildingCode": "ROB",
+    "capacity": 10,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 105,
+    "id": 819,
+    "code": "ROB 120",
+    "description": "ROB 120 Quartet Rehearsal",
+    "building": "Roberts Hall",
+    "buildingCode": "ROB",
+    "capacity": 10,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "10:00",
+        "end": "15:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 106,
+    "id": 821,
+    "code": "ROB 200",
+    "description": "ROB 200 Classroom",
+    "building": "Roberts Hall",
+    "buildingCode": "ROB",
+    "capacity": 31,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "16:00",
+        "end": "17:30",
+        "label": "Private"
+      },
+      {
+        "start": "18:00",
+        "end": "19:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 107,
+    "id": 87,
+    "code": "ROB Aud",
+    "description": "ROB Marshall Auditorium",
+    "building": "Roberts Hall",
+    "buildingCode": "ROB",
+    "capacity": 720,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "09:00",
+        "end": "16:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 108,
+    "id": 283,
+    "code": "ROB Lobby",
+    "description": "ROB Marshall Lobby",
+    "building": "Roberts Hall",
+    "buildingCode": "ROB",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 109,
+    "id": 179,
+    "code": "Skate House",
+    "description": "Skate House",
+    "building": "Skate House",
+    "buildingCode": "Skate",
+    "capacity": 20,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "09:00",
+        "end": "13:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 110,
+    "id": 105,
+    "code": "STO 004",
+    "description": "STO 004 Computer Centers Training Room",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 25,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 111,
+    "id": 90,
+    "code": "STO 010",
+    "description": "STO 010",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 50,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "16:00",
+        "end": "17:30",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 112,
+    "id": 91,
+    "code": "STO 014",
+    "description": "STO 014",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 30,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 113,
+    "id": 92,
+    "code": "STO 016",
+    "description": "STO 016",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 34,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 114,
+    "id": 93,
+    "code": "STO 018",
+    "description": "STO 018",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 30,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 115,
+    "id": 94,
+    "code": "STO 102",
+    "description": "STO 102",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 32,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 116,
+    "id": 104,
+    "code": "STO 104",
+    "description": "STO 104",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 24,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 117,
+    "id": 106,
+    "code": "STO 106",
+    "description": "STO 106 Multicultural Center (MCC)",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 20,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "10:15",
+        "end": "14:00",
+        "label": "Private"
+      },
+      {
+        "start": "15:15",
+        "end": "16:00",
+        "label": "Private"
+      },
+      {
+        "start": "17:00",
+        "end": "18:30",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 118,
+    "id": 98,
+    "code": "STO 118I",
+    "description": "STO 118I OAR Writing Center",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 4,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 119,
+    "id": 100,
+    "code": "STO 118K",
+    "description": "STO 118K OAR Large Conference Room",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 16,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "08:30",
+        "end": "22:30",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 120,
+    "id": 95,
+    "code": "STO 119",
+    "description": "STO 119 GRASE Center",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 25,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "13:30",
+        "end": "17:30",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 121,
+    "id": 97,
+    "code": "STO 131",
+    "description": "STO 131 Stokes Auditorium",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 184,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 122,
+    "id": 135,
+    "code": "STO 202",
+    "description": "STO 202 IITS Conference Room",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 27,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 123,
+    "id": 136,
+    "code": "STO 205D",
+    "description": "STO 205D Seminar Room",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 12,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 124,
+    "id": 103,
+    "code": "STO 206",
+    "description": "STO 206",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 20,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 125,
+    "id": 138,
+    "code": "STO 300B",
+    "description": "STO 300B CCPA Conference Room",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 10,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 126,
+    "id": 96,
+    "code": "STO 301",
+    "description": "STO 301",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 25,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 127,
+    "id": 372,
+    "code": "STO Lobby",
+    "description": "STO Lobby",
+    "building": "Stokes Hall",
+    "buildingCode": "STO",
+    "capacity": 100,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 128,
+    "id": 840,
+    "code": "UN 001",
+    "description": "UN 001 Student Lounge",
+    "building": "Union",
+    "buildingCode": "UN",
+    "capacity": 10,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "20:30",
+        "end": "22:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 129,
+    "id": 110,
+    "code": "UN 111",
+    "description": "UN 111",
+    "building": "Union",
+    "buildingCode": "UN",
+    "capacity": 24,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 130,
+    "id": 109,
+    "code": "UN 114",
+    "description": "UN 114",
+    "building": "Union",
+    "buildingCode": "UN",
+    "capacity": 20,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 131,
+    "id": 111,
+    "code": "UN 224",
+    "description": "UN 224",
+    "building": "Union",
+    "buildingCode": "UN",
+    "capacity": 40,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 132,
+    "id": 401,
+    "code": "VCAM 001",
+    "description": "VCAM 001 Screening Room",
+    "building": "VCAM",
+    "buildingCode": "VCAM",
+    "capacity": 66,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "14:30",
+        "end": "15:30",
+        "label": "Private"
+      },
+      {
+        "start": "16:00",
+        "end": "18:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 133,
+    "id": 405,
+    "code": "VCAM 101",
+    "description": "VCAM 101 Film/Media Editing Studio",
+    "building": "VCAM",
+    "buildingCode": "VCAM",
+    "capacity": 15,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 134,
+    "id": 406,
+    "code": "VCAM 101A",
+    "description": "VCAM 101A Editing Booth",
+    "building": "VCAM",
+    "buildingCode": "VCAM",
+    "capacity": 2,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 135,
+    "id": 408,
+    "code": "VCAM 102",
+    "description": "VCAM 102 VCAM Seminar Room",
+    "building": "VCAM",
+    "buildingCode": "VCAM",
+    "capacity": 20,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "16:15",
+        "end": "17:45",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 136,
+    "id": 410,
+    "code": "VCAM 105",
+    "description": "VCAM 105 Presentation Lounge & Kitchen",
+    "building": "VCAM",
+    "buildingCode": "VCAM",
+    "capacity": 50,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "09:00",
+        "end": "13:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 137,
+    "id": 413,
+    "code": "VCAM 201",
+    "description": "VCAM 201 Media Production/Object Study Classroom",
+    "building": "VCAM",
+    "buildingCode": "VCAM",
+    "capacity": 35,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 138,
+    "id": 414,
+    "code": "VCAM 202",
+    "description": "VCAM 202 Artist Residency Studio",
+    "building": "VCAM",
+    "buildingCode": "VCAM",
+    "capacity": 10,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 139,
+    "id": 415,
+    "code": "VCAM 206",
+    "description": "VCAM 206 Create Space",
+    "building": "VCAM",
+    "buildingCode": "VCAM",
+    "capacity": 15,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 140,
+    "id": 299,
+    "code": "WCC 102",
+    "description": "WCC The Coop",
+    "building": "Whitehead Campus Center",
+    "buildingCode": "WCC",
+    "capacity": 100,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 141,
+    "id": 300,
+    "code": "WCC 102 Patio",
+    "description": "WCC Coop Patio",
+    "building": "Whitehead Campus Center",
+    "buildingCode": "WCC",
+    "capacity": 200,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 142,
+    "id": 845,
+    "code": "WCC 102 Stage",
+    "description": "WCC Coop Stage",
+    "building": "Whitehead Campus Center",
+    "buildingCode": "WCC",
+    "capacity": 3,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 143,
+    "id": 301,
+    "code": "WCC 103",
+    "description": "WCC Coop Lounge",
+    "building": "Whitehead Campus Center",
+    "buildingCode": "WCC",
+    "capacity": 25,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 144,
+    "id": 219,
+    "code": "WCC 104",
+    "description": "WCC 104 Cantor Fitzgerald Art Gallery",
+    "building": "Whitehead Campus Center",
+    "buildingCode": "WCC",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 145,
+    "id": 220,
+    "code": "WCC 104 Lounge",
+    "description": "WCC Cantor Fitzgerald Art Gallery Lounge",
+    "building": "Whitehead Campus Center",
+    "buildingCode": "WCC",
+    "capacity": 999,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 146,
+    "id": 6,
+    "code": "WCC 205BC",
+    "description": "WCC 205 (B & C)",
+    "building": "Whitehead Campus Center",
+    "buildingCode": "WCC",
+    "capacity": 60,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 147,
+    "id": 14,
+    "code": "WCC 207",
+    "description": "WCC 207 Center for Spiritual & Religious Life",
+    "building": "Whitehead Campus Center",
+    "buildingCode": "WCC",
+    "capacity": 20,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 148,
+    "id": 13,
+    "code": "WCC 313",
+    "description": "WCC 313",
+    "building": "Whitehead Campus Center",
+    "buildingCode": "WCC",
+    "capacity": 100,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "00:00",
+        "end": "07:00",
+        "label": "Private"
+      },
+      {
+        "start": "10:00",
+        "end": "12:00",
+        "label": "Private"
+      },
+      {
+        "start": "14:00",
+        "end": "21:00",
+        "label": "Private"
+      },
+      {
+        "start": "22:00",
+        "end": "24:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 149,
+    "id": 180,
+    "code": "WCC Lobby",
+    "description": "WCC Ground Floor Lobby",
+    "building": "Whitehead Campus Center",
+    "buildingCode": "WCC",
+    "capacity": 100,
+    "closedHours": [],
+    "privateBlocks": []
+  },
+  {
+    "order": 150,
+    "id": 139,
+    "code": "WDS 101",
+    "description": "WDS 101 Student Lounge",
+    "building": "Woodside",
+    "buildingCode": "WDS",
+    "capacity": 8,
+    "closedHours": [],
+    "privateBlocks": [
+      {
+        "start": "19:00",
+        "end": "21:00",
+        "label": "Private"
+      }
+    ]
+  },
+  {
+    "order": 151,
+    "id": 89,
+    "code": "WDS 104",
+    "description": "WDS 104 Meditation Room",
+    "building": "Woodside",
+    "buildingCode": "WDS",
+    "capacity": 30,
+    "closedHours": [],
+    "privateBlocks": []
+  }
+]

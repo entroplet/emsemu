@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haverford College EMS Web App — Local Emulator</title>
+  <link rel="stylesheet" href="/Content/Custom/Custom.css" />
+  <link rel="stylesheet" href="/css/ems-emulator.css" />
+  <script src="/CustomJs/global.js"></script>
+  <script src="/CustomJs/hc_custom_config.js"></script>
+</head>
+<body>
+  <!-- Haverford Crimson Top Bar -->
+  <header class="hc-navbar">
+    <div class="hc-navbar-brand">
+      <span>Haverford College | EMS Web App</span>
+      <span class="hc-badge-local">LOCALHOST EMULATOR</span>
+    </div>
+    <div class="hc-navbar-actions">
+      <button type="button" class="hc-nav-btn" id="btn-view-reservations">
+        Submitted Test Reservations (<span id="saved-res-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Template & 3-Pane Wizard Stepper -->
+  <div class="ems-subheader">
+    <div class="ems-template-title">
+      <span class="ems-template-close" title="Reset Wizard">&times;</span>
+      <span>Event Space (Staff)</span>
+      <span class="ems-info-dot" title="Template ID 29: Event Space (Staff) — ET Timezone">i</span>
+    </div>
+
+    <nav class="ems-stepper" aria-label="Booking Steps">
+      <button type="button" class="ems-step active" data-step="1">
+        <strong>1</strong> <span>Rooms</span>
+      </button>
+      <span class="ems-step-arrow">&#9654;</span>
+      <button type="button" class="ems-step" data-step="2">
+        <strong>2</strong> <span>Services</span>
+      </button>
+      <span class="ems-step-arrow">&#9654;</span>
+      <button type="button" class="ems-step" data-step="3">
+        <strong>3</strong> <span>Reservation Details</span>
+      </button>
+    </nav>
+
+    <button type="button" class="ems-cart-btn" id="btn-toggle-cart">
+      <span>&#128722; My Cart (<span id="cart-count">0</span>)</span>
+    </button>
+  </div>
+
+  <main class="ems-container">
+    <div id="global-alert-area"></div>
+
+    <!-- Collapsible My Cart Drawer -->
+    <section class="selected-summary-card" id="my-cart-drawer" style="display: none;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>My Cart Summary</strong>
+        <button type="button" class="btn-ems-secondary" id="btn-close-cart" style="padding:3px 10px;">Hide</button>
+      </div>
+      <div id="my-cart-content" style="margin-top:8px;">No rooms or services selected yet.</div>
+    </section>
+
+    <!-- =====================================================================
+         PANE 1: 1 ROOMS (CALENDAR SCHEDULE GRID)
+         ===================================================================== -->
+    <section id="pane-1" class="ems-pane active">
+      <div class="ems-filter-card">
+        <div class="ems-field-group">
+          <label for="filter-date">Date</label>
+          <input type="date" id="filter-date" class="ems-input" value="2026-12-01" />
+        </div>
+        <div class="ems-field-group">
+          <label for="filter-start-time">Start Time (ET)</label>
+          <select id="filter-start-time" class="ems-select"></select>
+        </div>
+        <div class="ems-field-group">
+          <label for="filter-end-time">End Time (ET)</label>
+          <select id="filter-end-time" class="ems-select"></select>
+        </div>
+        <div class="ems-field-group">
+          <label for="filter-building">Building (29)</label>
+          <select id="filter-building" class="ems-select" style="min-width: 240px;">
+            <option value="-1">(all)</option>
+          </select>
+        </div>
+        <div class="ems-field-group">
+          <label for="filter-room-search">Room Name / Code</label>
+          <input type="text" id="filter-room-search" class="ems-input" placeholder="e.g. STO 101, Founders, WCC..." style="width: 200px;" />
+        </div>
+        <div class="ems-field-group">
+          <label for="filter-capacity">Min Capacity</label>
+          <input type="number" id="filter-capacity" class="ems-input" min="0" value="0" style="width: 90px;" />
+        </div>
+        <div class="ems-field-group">
+          <button type="button" class="btn-ems-primary" id="btn-search-rooms">Search</button>
+        </div>
+      </div>
+
+      <div id="pane1-selected-rooms-box" class="selected-summary-card" style="display:none;">
+        <strong>Selected Rooms (<span id="selected-rooms-count">0</span>)</strong>
+        <table class="selected-summary-table">
+          <thead>
+            <tr>
+              <th>Building</th>
+              <th>Room</th>
+              <th>Date &amp; Time</th>
+              <th>Attendance</th>
+              <th>Setup Type</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="selected-rooms-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="bookgrid-header-bar">
+        <span class="bookgrid-title">Rooms You Can Request (<span id="visible-room-count">151</span> of 151 spaces)</span>
+        <span style="font-size:12px; color:#666;">Red vertical lines mark your selected time window (9:00 AM – 10:00 AM default).</span>
+      </div>
+
+      <div class="bookgrid-wrapper">
+        <table class="bookgrid-table" id="bookgrid-table">
+          <tbody id="bookgrid-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="ems-footer-actions">
+        <span></span>
+        <button type="button" class="btn-ems-primary" id="btn-step1-next">Next Step &rarr;</button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PANE 2: 2 SERVICES
+         ===================================================================== -->
+    <section id="pane-2" class="ems-pane">
+      <h2 class="ems-page-heading">Services For Your Reservation</h2>
+
+      <div id="pane2-selected-services-box" class="selected-summary-card" style="display:none;">
+        <strong>Selected Services (<span id="selected-services-count">0</span>)</strong>
+        <table class="selected-summary-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Service Item</th>
+              <th>Qty</th>
+              <th>Special Instructions</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="selected-services-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="services-categories-container"></div>
+
+      <div class="ems-footer-actions">
+        <button type="button" class="btn-ems-secondary" id="btn-step2-back">&larr; Go Back</button>
+        <button type="button" class="btn-ems-primary" id="btn-step2-next">Next Step &rarr;</button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PANE 3: 3 RESERVATION DETAILS
+         ===================================================================== -->
+    <section id="pane-3" class="ems-pane">
+      <h2 class="ems-page-heading">Reservation Details</h2>
+
+      <!-- Event Details -->
+      <div class="ems-section-bar"><span>Event Details</span></div>
+      <div class="form-row-2col">
+        <div class="ems-field-group">
+          <label for="res-event-name">Event Name <span class="requiredAsterisk">*</span></label>
+          <input type="text" id="res-event-name" class="ems-input req-empty" />
+        </div>
+        <div class="ems-field-group">
+          <label for="res-event-type">Event Type <span class="requiredAsterisk">*</span></label>
+          <select id="res-event-type" class="ems-select req-empty"></select>
+        </div>
+      </div>
+
+      <!-- Group Details -->
+      <div class="ems-section-bar">
+        <span>Group Details</span>
+        <span class="ems-help-circle" title="Select the sponsoring group or department and primary event contact.">?</span>
+      </div>
+      <div class="form-stack-single">
+        <div class="ems-field-group">
+          <label for="res-group">Group <span class="requiredAsterisk">*</span></label>
+          <div class="group-lookup-row">
+            <select id="res-group" class="ems-select" style="flex:1;"></select>
+            <button type="button" class="btn-icon-square" id="btn-group-lookup" title="Lookup Group">&#128269;</button>
+          </div>
+        </div>
+        <div class="ems-field-group">
+          <label for="res-contact-select">1st Contact</label>
+          <select id="res-contact-select" class="ems-select"></select>
+        </div>
+        <div class="ems-field-group">
+          <label for="res-contact-name">1st Contact Name <span class="requiredAsterisk">*</span></label>
+          <input type="text" id="res-contact-name" class="ems-input" value="(temporary contact)" />
+        </div>
+      </div>
+      <div class="form-row-2col" style="margin-top:12px;">
+        <div class="ems-field-group">
+          <label for="res-contact-phone">1st Contact Phone <span class="requiredAsterisk">*</span></label>
+          <input type="text" id="res-contact-phone" class="ems-input req-empty" />
+        </div>
+        <div class="ems-field-group">
+          <label for="res-contact-alt-phone">1st Contact Alt Phone</label>
+          <input type="text" id="res-contact-alt-phone" class="ems-input" />
+        </div>
+      </div>
+      <div class="form-stack-single">
+        <div class="ems-field-group">
+          <label for="res-contact-email">1st Contact Email Address <span class="requiredAsterisk">*</span></label>
+          <input type="email" id="res-contact-email" class="ems-input req-empty" />
+        </div>
+      </div>
+
+      <!-- Attachments -->
+      <div class="ems-section-bar"><span>Attachments</span></div>
+      <div class="attachments-zone">
+        <label class="btn-file-select" for="res-file-input">Select your files</label>
+        <input type="file" id="res-file-input" multiple style="display:none;" />
+        <span style="color:#666;">Drag and drop your files here</span>
+      </div>
+      <div id="attachments-list" style="padding: 0 6px 8px;"></div>
+
+      <!-- Additional Information -->
+      <div class="ems-section-bar">
+        <span>Additional Information</span>
+        <span class="ems-help-circle" title="Required event logistics, accessibility, security, and publicity questions.">?</span>
+      </div>
+      <div class="form-stack-single" style="max-width: 520px;">
+        <div class="ems-field-group">
+          <label for="udf-external-guests">Are any external guests/visitors invited to this event? <span class="requiredAsterisk">*</span></label>
+          <select id="udf-external-guests" class="ems-select req-empty"></select>
+        </div>
+
+        <div class="ems-field-group">
+          <label for="udf-accommodations">Are disability or health-related accommodations needed for attendees to access this event (i.e. wheelchair-access)? <span class="requiredAsterisk">*</span></label>
+          <select id="udf-accommodations" class="ems-select req-empty"></select>
+        </div>
+
+        <div class="ems-field-group">
+          <label for="udf-dayof-contact">Please provide the Name and Email/Phone for this event's "Day-of Contact" person <span class="requiredAsterisk">*</span></label>
+          <input type="text" id="udf-dayof-contact" class="ems-input req-empty" />
+        </div>
+
+        <div class="ems-field-group">
+          <label for="udf-door-unlock">Should the doors be unlocked for this event (external visitors attending)? <span class="requiredAsterisk">*</span></label>
+          <select id="udf-door-unlock" class="ems-select req-empty"></select>
+        </div>
+
+        <div class="ems-field-group multiselect-wrapper">
+          <label>This event will have... (Select all that apply) <span class="requiredAsterisk">*</span></label>
+          <div>
+            <button type="button" class="multiselect-trigger" id="btn-toggle-event-will-have">Add/Remove</button>
+          </div>
+          <div id="event-will-have-tags" class="selected-tags-list"></div>
+          <div id="event-will-have-popover" class="multiselect-popover" style="display:none;">
+            <button type="button" class="multiselect-popover-close" id="btn-close-event-will-have">&times;</button>
+            <div id="event-will-have-options"></div>
+          </div>
+        </div>
+
+        <div class="ems-field-group">
+          <label for="udf-sponsoring-dept">Which department is sponsoring this event? <span class="requiredAsterisk">*</span></label>
+          <input type="text" id="udf-sponsoring-dept" class="ems-input req-empty" />
+        </div>
+
+        <div class="ems-field-group">
+          <label for="udf-event-description">Please give us a brief description of your event <span class="requiredAsterisk">*</span></label>
+          <input type="text" id="udf-event-description" class="ems-input req-empty" />
+        </div>
+
+        <div class="ems-field-group">
+          <label for="udf-publicity">Please select an appropriate publicity setting for your event: <span class="requiredAsterisk">*</span></label>
+          <select id="udf-publicity" class="ems-select req-empty"></select>
+        </div>
+
+        <div class="ems-field-group">
+          <label for="udf-major-event">Is this a major event (an event open to the community at which you are anticipating over 50 people)? <span class="requiredAsterisk">*</span></label>
+          <select id="udf-major-event" class="ems-select req-empty"></select>
+        </div>
+      </div>
+
+      <!-- Billing Information (Haverford Custom 4-Row Split Grid) -->
+      <div class="ems-section-bar">
+        <span>Billing Information</span>
+        <span class="ems-help-circle" title="Enter up to 4 Department Accounts (e.g. CC2116) and optional Activity Codes totaling 100%.">?</span>
+      </div>
+      <div id="reservation-details-billing" class="hc-billing-container">
+        <div class="hc-billing-guidance" id="hc-billing-guidance-text"></div>
+        <div id="hc-billing-rows"></div>
+        <div id="hc-billing-status" style="font-size:12px; margin-top:4px; color:#555;"></div>
+      </div>
+
+      <!-- Terms and Conditions -->
+      <div class="ems-section-bar"><span>Terms and Conditions</span></div>
+      <div style="padding: 4px 6px;">
+        <p style="margin: 0 0 12px; line-height: 1.5; color: #333;">
+          I acknowledge that this template is intended for reservations that are categorized as events such as department-lead town halls, workshops, community events, conferences.
+        </p>
+        <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="checkbox" id="res-terms-checkbox" />
+          <span>I have read and agree to the <a href="#terms" id="link-terms-modal" style="color:#165a96;">Terms and Conditions</a> <span class="requiredAsterisk">*</span></span>
+        </label>
+      </div>
+
+      <div class="ems-footer-actions">
+        <button type="button" class="btn-ems-secondary" id="btn-step3-back">Go Back</button>
+        <button type="button" class="btn-ems-success" id="btn-create-reservation">Create Reservation</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       MODAL 1: ATTENDANCE & SETUP TYPE (PANE 1 '+' CLICK)
+       ======================================================================= -->
+  <div class="ems-modal-backdrop" id="modal-add-room">
+    <div class="ems-modal green-top">
+      <div class="ems-modal-header">
+        <h3>Attendance &amp; Setup Type</h3>
+        <button type="button" class="ems-modal-close" data-close-modal="modal-add-room">&times;</button>
+      </div>
+      <div class="ems-modal-body">
+        <p style="margin:0 0 12px; color:#444;">
+          To continue, please enter the number of attendees and desired setup type for <strong id="modal-room-name">this Room</strong>.
+        </p>
+        <div class="ems-field-group" style="margin-bottom:12px;">
+          <label for="modal-room-attendance">Number of Attendees <span class="requiredAsterisk">*</span></label>
+          <input type="number" id="modal-room-attendance" class="ems-input" min="0" value="0" style="width: 110px;" />
+        </div>
+        <div class="ems-field-group">
+          <label for="modal-room-setup">Setup Type <span class="requiredAsterisk">*</span></label>
+          <select id="modal-room-setup" class="ems-select"></select>
+        </div>
+      </div>
+      <div class="ems-modal-footer">
+        <button type="button" class="btn-ems-primary" id="btn-confirm-add-room">Add Room</button>
+        <button type="button" class="btn-ems-secondary" data-close-modal="modal-add-room">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 2: SERVICE ITEM CONFIGURATION (QUANTITY & SPECIAL INSTRUCTIONS)
+       ======================================================================= -->
+  <div class="ems-modal-backdrop" id="modal-service-item">
+    <div class="ems-modal green-top">
+      <div class="ems-modal-header">
+        <h3 id="modal-svc-title">Service Item</h3>
+        <button type="button" class="ems-modal-close" data-close-modal="modal-service-item">&times;</button>
+      </div>
+      <div class="ems-modal-body">
+        <div id="modal-svc-notice" class="notice-callout" style="display:none;"></div>
+        <div class="ems-field-group" style="margin-bottom:12px;">
+          <label for="modal-svc-qty">Quantity <span style="font-weight:400; color:#666;">(Min 1)</span></label>
+          <input type="number" id="modal-svc-qty" class="ems-input" min="1" value="1" style="width: 110px;" />
+        </div>
+        <div class="ems-field-group">
+          <label for="modal-svc-notes">Special Instructions</label>
+          <textarea id="modal-svc-notes" class="ems-textarea" rows="3" placeholder="Optional setup, delivery, or equipment instructions..."></textarea>
+        </div>
+      </div>
+      <div class="ems-modal-footer">
+        <button type="button" class="btn-ems-success" id="btn-confirm-svc-item">OK</button>
+        <button type="button" class="btn-ems-secondary" data-close-modal="modal-service-item">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 3: RESERVATION CONFIRMATION & SAVED RESERVATIONS INSPECTOR
+       ======================================================================= -->
+  <div class="ems-modal-backdrop" id="modal-confirmation">
+    <div class="ems-modal green-top" style="width: 680px;">
+      <div class="ems-modal-header">
+        <h3 id="modal-conf-title">Reservation Created</h3>
+        <button type="button" class="ems-modal-close" data-close-modal="modal-confirmation">&times;</button>
+      </div>
+      <div class="ems-modal-body" id="modal-conf-body"></div>
+      <div class="ems-modal-footer">
+        <button type="button" class="btn-ems-primary" data-close-modal="modal-confirmation">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/ems-app.js"></script>
+</body>
+</html>
