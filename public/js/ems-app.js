@@ -4,6 +4,8 @@
     visibleRooms: [],
     selectedRooms: [],
     selectedServices: [],
+    activeBookings: [],
+    servicesCategories: [],
     billingRows: [
       { Department: '', Activity: '', Percentage: '100%', deptValid: null, actValid: true }
     ],
@@ -61,7 +63,7 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function switchStep(stepNum) {
+async function switchStep(stepNum) {
     showAlert('');
     document.querySelectorAll('.ems-step').forEach((btn) => {
       btn.classList.toggle('active', Number(btn.dataset.step) === stepNum);
@@ -70,6 +72,10 @@
       pane.classList.remove('active');
     });
     document.getElementById(`pane-${stepNum}`).classList.add('active');
+
+    if (stepNum === 2) {
+      await loadServicesForBooking();
+    }
   }
 
   function updateCartUI() {
@@ -270,13 +276,201 @@
   // =========================================================================
   // PANE 2: SERVICES MENU (6 CATEGORIES, 18 SUBCATEGORIES, 82 ITEMS)
   // =========================================================================
+  const SETUP_TYPE_IDS = {
+    '(No Preference)': 10,
+    'Banquet': 11,
+    'Classroom': 12,
+    'Conference': 13,
+    'Hollow Square': 14,
+    'Lecture / Theater': 15,
+    'Reception': 16,
+    'U-Shape': 17
+  };
+
+  function normalizeIsoDate(dateStr) {
+    if (!dateStr) return new Date().toISOString().slice(0, 10);
+    const trimmed = dateStr.trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed;
+    const slash = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (slash) {
+      return `${slash[3]}-${slash[1].padStart(2, '0')}-${slash[2].padStart(2, '0')}`;
+    }
+    return trimmed.slice(0, 10);
+  }
+
+  function formatEmsDateTimes(dateStr, timeStr) {
+    const isoDate = normalizeIsoDate(dateStr);
+    const [y, m, d] = isoDate.split('-').map(Number);
+    const totalMins = parseTimeToMinutes(timeStr);
+    const hh = Math.floor(totalMins / 60);
+    const mm = totalMins % 60;
+
+    const pad = (n) => String(n).padStart(2, '0');
+    const localStamp = `${isoDate} ${pad(hh)}:${pad(mm)}:00`;
+
+    const probeUtc = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+    const tzPart = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York',
+      timeZoneName: 'shortOffset'
+    })
+      .formatToParts(probeUtc)
+      .find((p) => p.type === 'timeZoneName')?.value || 'GMT-5';
+    const offsetHours = Number((tzPart.match(/GMT([+-]\d+)/) || [, '-5'])[1]);
+
+    const gmtDateObj = new Date(Date.UTC(y, m - 1, d, hh - offsetHours, mm, 0));
+    const gmtStamp =
+      `${gmtDateObj.getUTCFullYear()}-${pad(gmtDateObj.getUTCMonth() + 1)}-${pad(gmtDateObj.getUTCDate())} ` +
+      `${pad(gmtDateObj.getUTCHours())}:${pad(gmtDateObj.getUTCMinutes())}:00`;
+
+    return {
+      dateMidnight: `${isoDate} 00:00:00`,
+      localStamp,
+      gmtStamp
+    };
+  }
+
+  function formatSqlTimeTo12Hour(sqlDateTime) {
+    const match = (sqlDateTime || '').match(/\d{4}-\d{2}-\d{2}\s+(\d{2}):(\d{2})/);
+    if (!match) return '9:00 AM';
+    let h = parseInt(match[1], 10);
+    const m = match[2];
+    const period = h >= 12 ? 'PM' : 'AM';
+    if (h === 0) h = 12;
+    else if (h > 12) h -= 12;
+    return `${h}:${m} ${period}`;
+  }
+
+  function buildCartBookingsPayload() {
+    const fallbackDate = document.getElementById('filter-date')?.value || '2026-12-16';
+    const fallbackStart = document.getElementById('filter-start-time')?.value || '9:00 AM';
+    const fallbackEnd = document.getElementById('filter-end-time')?.value || '10:00 AM';
+
+    const sourceBookings =
+      state.selectedRooms.length > 0
+        ? state.selectedRooms
+        : [
+            {
+              id: state.visibleRooms[0]?.id || 60,
+              date: fallbackDate,
+              startTime: fallbackStart,
+              endTime: fallbackEnd,
+              attendance: Number(document.getElementById('filter-capacity')?.value) || 8,
+              setupType: '(No Preference)'
+            }
+          ];
+
+    return sourceBookings.map((r) => {
+      const startInfo = formatEmsDateTimes(r.date, r.startTime);
+      const endInfo = formatEmsDateTimes(r.date, r.endTime);
+      return {
+        Date: startInfo.dateMidnight,
+        End: endInfo.localStamp,
+        GmtEnd: endInfo.gmtStamp,
+        GmtStart: startInfo.gmtStamp,
+        IsHost: false,
+        RecordType: 2,
+        RoomId: Number(r.id),
+        RoomType: 1,
+        SetupCount: String(r.attendance || 8),
+        SetupTypeId: SETUP_TYPE_IDS[r.setupType] ?? 10,
+        Start: startInfo.localStamp,
+        TempRoomDescription: '',
+        TimeZoneId: '61'
+      };
+    });
+  }
+
+  function normalizeServicesResponse(raw) {
+    const d = typeof raw?.d === 'string' ? JSON.parse(raw.d) : (raw?.d || raw || {});
+    const rawCats = d.Categories || d.Catalog?.categories || [];
+
+    return rawCats.map((cat) => ({
+      id: String(cat.CategoryId ?? cat.id),
+      title: cat.CategoryDescription ?? cat.title,
+      hasHelpIcon: Boolean(cat.HasHelpIcon ?? cat.hasHelpIcon),
+      helpText: cat.HelpText ?? cat.helpText ?? '',
+      hasHeaderBar: Boolean(cat.HasHeaderBar ?? cat.hasHeaderBar),
+      hasEstimatedCount: Boolean(cat.HasEstimatedCount ?? cat.hasEstimatedCount),
+      defaultEstimatedCount: cat.DefaultEstimatedCount ?? cat.defaultEstimatedCount ?? 8,
+      serviceTypes: (cat.ServiceTypes || cat.serviceTypes || []).map((st) =>
+        typeof st === 'string' ? st : st.Description
+      ),
+      customFields: (cat.UserDefinedFields || cat.customFields || []).map((cf) => ({
+        id: String(cf.Id ?? cf.id),
+        type:
+          (cf.FieldType || cf.type || 'text').toLowerCase() === 'list'
+            ? 'select'
+            : (cf.FieldType || cf.type || 'text').toLowerCase(),
+        label: cf.Prompt ?? cf.label,
+        linkText: cf.LinkText ?? cf.linkText,
+        required: Boolean(cf.Required ?? cf.required),
+        options: cf.Options ?? cf.options ?? [],
+        childField: cf.ChildField
+          ? {
+              id: String(cf.ChildField.Id ?? cf.ChildField.id),
+              triggerValue: cf.ChildField.TriggerValue ?? cf.ChildField.triggerValue,
+              label: cf.ChildField.Prompt ?? cf.ChildField.label,
+              required: Boolean(cf.ChildField.Required ?? cf.ChildField.required)
+            }
+          : cf.childField || null
+      })),
+      subcategories: (cat.Groupings || cat.subcategories || []).map((sub) => ({
+        id: String(sub.GroupingId ?? sub.id),
+        title: sub.Description ?? sub.title,
+        items: (sub.Resources || sub.items || []).map((item) => ({
+          id: String(item.ResourceId ?? item.id),
+          name: item.Description ?? item.name,
+          notice: item.Notes ?? item.notice ?? ''
+        }))
+      }))
+    }));
+  }
+
+  async function loadServicesForBooking() {
+    const payload = {
+      reservationId: -1,
+      templateId: state.bootstrap?.template?.id || 54,
+      cartBookings: buildCartBookingsPayload(),
+      eventTypeId: 0
+    };
+
+    const resp = await fetch('/ServerApi.aspx/GetServicesForBooking', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await resp.json();
+    const d = typeof data?.d === 'string' ? JSON.parse(data.d) : (data?.d || {});
+
+    state.activeBookings = d.Bookings || payload.cartBookings;
+    state.servicesCategories = normalizeServicesResponse(d);
+
+    const primary = state.activeBookings[0];
+    if (primary) {
+      const startDisplay = formatSqlTimeTo12Hour(primary.Start);
+      const endDisplay = formatSqlTimeTo12Hour(primary.End);
+      const count = Number(primary.SetupCount) || 8;
+      for (const cat of state.servicesCategories) {
+        state.categoryMeta[cat.id] = {
+          ...(state.categoryMeta[cat.id] || {}),
+          startTime: startDisplay,
+          endTime: endDisplay,
+          serviceType: state.categoryMeta[cat.id]?.serviceType || '(Select Service Type)',
+          estimatedCount: count
+        };
+      }
+    }
+
+    renderServicesPane();
+  }
+  
   function renderServicesPane() {
     const container = document.getElementById('services-categories-container');
-    const catalog = state.bootstrap.servicesCatalog;
+    const categories = state.servicesCategories || [];
     const defaultStart = document.getElementById('filter-start-time').value;
     const defaultEnd = document.getElementById('filter-end-time').value;
 
-    container.innerHTML = catalog.categories
+    container.innerHTML = categories
       .map((cat) => {
         if (!state.categoryMeta[cat.id]) {
           state.categoryMeta[cat.id] = {
@@ -787,6 +981,23 @@
   // INITIALIZATION
   // =========================================================================
   async function init() {
+    const primaryBooking = state.activeBookings[0] || {};
+      const entry = {
+        categoryId: svc.categoryId,
+        categoryTitle: svc.categoryTitle,
+        itemId: svc.id,
+        name: svc.name,
+        notice: svc.notice || '',
+        quantity,
+        instructions,
+        RoomId: primaryBooking.RoomId ?? null,
+        Date: primaryBooking.Date ?? null,
+        Start: primaryBooking.Start ?? null,
+        End: primaryBooking.End ?? null,
+        GmtStart: primaryBooking.GmtStart ?? null,
+        GmtEnd: primaryBooking.GmtEnd ?? null,
+        TimeZoneId: primaryBooking.TimeZoneId ?? '61'
+      };
     const timeOpts = generateTimeOptions();
     const startSel = document.getElementById('filter-start-time');
     const endSel = document.getElementById('filter-end-time');
@@ -850,7 +1061,7 @@
       renderBookGrid();
     });
 
-    // Service Item confirmation
+// Service Item confirmation
     document.getElementById('btn-confirm-svc-item').addEventListener('click', () => {
       const svc = state.activeModalService;
       if (!svc) return;
@@ -858,6 +1069,7 @@
       const instructions = document.getElementById('modal-svc-notes').value.trim();
 
       const existingIdx = state.selectedServices.findIndex((s) => s.itemId === svc.id);
+      const primaryBooking = state.activeBookings[0] || {};
       const entry = {
         categoryId: svc.categoryId,
         categoryTitle: svc.categoryTitle,
@@ -865,7 +1077,14 @@
         name: svc.name,
         notice: svc.notice || '',
         quantity,
-        instructions
+        instructions,
+        RoomId: primaryBooking.RoomId ?? null,
+        Date: primaryBooking.Date ?? null,
+        Start: primaryBooking.Start ?? null,
+        End: primaryBooking.End ?? null,
+        GmtStart: primaryBooking.GmtStart ?? null,
+        GmtEnd: primaryBooking.GmtEnd ?? null,
+        TimeZoneId: primaryBooking.TimeZoneId ?? '61'
       };
       if (existingIdx >= 0) {
         state.selectedServices[existingIdx] = entry;
